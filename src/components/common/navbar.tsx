@@ -48,29 +48,7 @@ export default function Navbar() {
         })}
       </div>
       <div className="flex items-center gap-2">
-        {profile.name ? (
-          <DropdownMenu>
-            <DropdownMenuTrigger render={<Button variant="outline" />}>
-              <UserRound />
-            </DropdownMenuTrigger>
-            <DropdownMenuContent>
-              <DropdownMenuGroup>
-                <DropdownMenuItem>{profile.name}</DropdownMenuItem>
-              </DropdownMenuGroup>
-              <DropdownMenuSeparator />
-              <DropdownMenuGroup>
-                <DropdownMenuItem
-                  variant="destructive"
-                  onClick={() => signOut()}
-                >
-                  Logout
-                </DropdownMenuItem>
-              </DropdownMenuGroup>
-            </DropdownMenuContent>
-          </DropdownMenu>
-        ) : (
-          <SignInButton />
-        )}
+        <SignInButton />
       </div>
     </div>
   );

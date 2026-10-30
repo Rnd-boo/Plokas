@@ -76,7 +76,7 @@ export default function Home() {
                   })}
                   <Separator />
                 </div>
-                <DrawerFooter>
+                <DrawerFooter className="w-full">
                   <SignInButton />
                 </DrawerFooter>
               </DrawerContent>
