@@ -50,22 +50,22 @@
 
 :root {
   /* Base */
-  --background: oklch(0.145 0.01 270);
-  --foreground: oklch(0.985 0 0);
+  --background: #f8f6f2;
+  --foreground: #252525;
 
   /* Surface */
   --card: oklch(0.185 0.01 270);
   --card-foreground: oklch(0.985 0 0);
 
-  --popover: oklch(0.185 0.01 270);
-  --popover-foreground: oklch(0.985 0 0);
+  --popover: #f8f6f2;
+  --popover-foreground: #252525;
 
   /* Brand */
-  --primary: oklch(0.62 0.24 278);
+  --primary: #e76f51;
   --primary-foreground: oklch(0.985 0 0);
 
   /* Secondary */
-  --secondary: oklch(0.24 0.015 270);
+  --secondary: #d9c7b7;
   --secondary-foreground: oklch(0.985 0 0);
 
   /* Muted */
@@ -81,9 +81,9 @@
   --destructive-foreground: oklch(0.985 0 0);
 
   /* Borders */
-  --border: oklch(0.3 0.015 270 / 30%);
-  --input: oklch(0.3 0.015 270 / 45%);
-  --ring: oklch(0.62 0.24 278);
+  --border: #eae5de;
+  --input: #f8f6f2;
+  --ring: #e76f51;
 
   /* Charts */
   --chart-1: oklch(0.62 0.24 278);
@@ -132,5 +132,25 @@
   .lottie-icon svg {
     color: currentColor;
     fill: currentColor;
+  }
+  .scroll-area {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklch, var(--foreground) 30%, transparent)
+      transparent;
+    scrollbar-gutter: stable;
+    overscroll-behavior: contain;
+  }
+  .scroll-area::-webkit-scrollbar {
+    width: 8px;
+  }
+  .scroll-area::-webkit-scrollbar-thumb {
+    background: color-mix(in oklch, var(--foreground) 30%, transparent);
+    border-radius: 9999px;
+  }
+  .scroll-area::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in oklch, var(--foreground) 45%, transparent);
+  }
+  .scroll-area::-webkit-scrollbar-track {
+    background: transparent;
   }
 }

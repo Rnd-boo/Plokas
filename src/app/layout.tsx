@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import { Toaster } from "sonner";
 import AuthStoreProvider from "@/providers/auth-provider";
 import { cookies } from "next/dist/server/request/cookies";
+import { NuqsAdapter } from "nuqs/adapters/next/app";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -28,7 +29,7 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-    const cookiesStore = await cookies();
+  const cookiesStore = await cookies();
   const profile = JSON.parse(cookiesStore.get("user_profile")?.value ?? "{}");
   return (
     <html
@@ -44,10 +45,9 @@ export default async function RootLayout({
     >
       <body className="min-h-full flex flex-col">
         <AuthStoreProvider profile={profile}>
-        {children}
-          
-          </AuthStoreProvider> 
-      <Toaster/>
+          <NuqsAdapter>{children}</NuqsAdapter>
+        </AuthStoreProvider>
+        <Toaster />
       </body>
     </html>
   );

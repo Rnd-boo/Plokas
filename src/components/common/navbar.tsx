@@ -1,17 +1,8 @@
 "use client";
 import Link from "next/link";
 import { Button } from "../ui/button";
-import { DotLottieReact } from "@lottiefiles/dotlottie-react";
-import { useEffect, useState } from "react";
-import { Menu, UserRound, X } from "lucide-react";
-import {
-  Drawer,
-  DrawerContent,
-  DrawerFooter,
-  DrawerHeader,
-  DrawerTitle,
-} from "../ui/drawer";
-import { Separator } from "../ui/separator";
+import { UserRound } from "lucide-react";
+
 import { useAuthStore } from "@/store/auth-store";
 import {
   DropdownMenu,
@@ -22,8 +13,12 @@ import {
   DropdownMenuTrigger,
 } from "../ui/dropdown-menu";
 import { signOut } from "@/actions/auth-action";
+import { usePathname } from "next/navigation";
+import { cn } from "@/lib/utils";
+import SignInButton from "./sign-in-button";
 
-const NAVBAR_CONSTANT = [
+export const NAVBAR_CONSTANT = [
+  { title: "About", value: "/" },
   { title: "Reserve Table", value: "tables" },
   { title: "Products", value: "products" },
   { title: "Partner With Us", value: "join-us" },
@@ -31,48 +26,28 @@ const NAVBAR_CONSTANT = [
 ];
 
 export default function Navbar() {
-  const [dotLottie, setDotLottie] = useState<{
-    play: () => void;
-    stop: () => void;
-  } | null>(null);
-
-  const handleMouseEnter = () => {
-    dotLottie?.play();
-  };
-
-  const handleMouseLeave = () => {
-    dotLottie?.stop();
-  };
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth >= 768) {
-        setIsMenuOpen(false);
-      }
-    };
-
-    handleResize();
-    window.addEventListener("resize", handleResize);
-
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
   const profile = useAuthStore((state) => state.profile);
+
+  const pathname = usePathname();
   return (
-    <div className="flex justify-between my-3">
-      <div className="flex gap-8 my-auto">
-        <h1 className="text-2xl">Plokas.</h1>
-        <div className="hidden md:flex gap-6 my-auto">
-          {NAVBAR_CONSTANT.map((nav) => {
-            return (
-              <Link href={nav.value} key={nav.value}>
-                {nav.title}
-              </Link>
-            );
-          })}
-        </div>
+    <div className="lg:flex w-full overflow-hidden lg:rounded-t-lg hidden">
+      <div className="flex flex-1 my-auto">
+        {NAVBAR_CONSTANT.map((nav) => {
+          return (
+            <Link
+              href={nav.value}
+              key={nav.value}
+              className={cn(
+                "flex-1 px-4 py-2 text-center transition-colors hover:bg-muted/70 ",
+                nav.value == pathname ? "bg-primary" : "bg-muted",
+              )}
+            >
+              {nav.title}
+            </Link>
+          );
+        })}
       </div>
-      <div className="hidden md:flex items-center gap-2">
+      <div className="flex items-center gap-2">
         {profile.name ? (
           <DropdownMenu>
             <DropdownMenuTrigger render={<Button variant="outline" />}>
@@ -94,70 +69,8 @@ export default function Navbar() {
             </DropdownMenuContent>
           </DropdownMenu>
         ) : (
-          <>
-            <Link href="/login">
-              <Button variant="ghost">Log in</Button>
-            </Link>
-            <Button
-              onMouseEnter={handleMouseEnter}
-              onMouseLeave={handleMouseLeave}
-            >
-              Sign Up
-              <DotLottieReact
-                src="/White.lottie"
-                dotLottieRefCallback={(instance) => {
-                  setDotLottie(instance);
-                }}
-                className="size-4"
-              />
-            </Button>
-          </>
+          <SignInButton />
         )}
-        <Button variant="link">EN</Button>
-      </div>
-      <div className="md:hidden">
-        <Button size="icon" onClick={() => setIsMenuOpen((prev) => !prev)}>
-          {isMenuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
-        </Button>
-        <Drawer
-          swipeDirection="right"
-          open={isMenuOpen}
-          onOpenChange={setIsMenuOpen}
-        >
-          <DrawerContent>
-            <DrawerHeader>
-              <DrawerTitle className="flex justify-between text-2xl">
-                Plokas.
-                <Button
-                  size="icon"
-                  onClick={() => setIsMenuOpen(false)}
-                  className="-mt-1"
-                >
-                  <X className="size-5 " />
-                </Button>
-              </DrawerTitle>
-            </DrawerHeader>
-            <div className="flex flex-col gap-4 mt-4 p-4 pb-0">
-              {NAVBAR_CONSTANT.map((nav) => {
-                return (
-                  <Link href={nav.value} key={nav.value}>
-                    {nav.title}
-                  </Link>
-                );
-              })}
-              <Separator />
-              <Link href="/login">
-                <Button variant="outline">Log in</Button>
-              </Link>
-              <Button className="bg-primary-foreground text-primary hover:bg-primary-foreground/70">
-                Sign Up
-              </Button>
-            </div>
-            <DrawerFooter>
-              <Button variant="link">EN</Button>
-            </DrawerFooter>
-          </DrawerContent>
-        </Drawer>
       </div>
     </div>
   );
