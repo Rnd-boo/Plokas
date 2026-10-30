@@ -44,7 +44,7 @@ export function Login() {
     });
   });
 
-    useEffect(() => {
+  useEffect(() => {
     if (loginState?.status === "error") {
       toast.error("Login Failed", {
         description: loginState.errors?._form?.[0],
@@ -93,10 +93,7 @@ export function Login() {
             </div>
             <div className="mt-4 text-center text-sm">
               Don&apos;t have an account?{" "}
-              <Link
-                href="/auth/sign-up"
-                className="underline underline-offset-4"
-              >
+              <Link href="/sign-up" className="underline underline-offset-4">
                 Sign up
               </Link>
             </div>
