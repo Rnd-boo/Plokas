@@ -1,34 +1,20 @@
 "use client";
 import Link from "next/link";
-import { Button } from "../ui/button";
-import { UserRound } from "lucide-react";
-
-import { useAuthStore } from "@/store/auth-store";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "../ui/dropdown-menu";
-import { signOut } from "@/actions/auth-action";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import SignInButton from "./sign-in-button";
 
 export const NAVBAR_CONSTANT = [
   { title: "About", value: "/" },
-  { title: "Reserve Table", value: "tables" },
-  { title: "Products", value: "products" },
-  { title: "Partner With Us", value: "join-us" },
-  { title: "Docs", value: "docs" },
+  { title: "Reserve Table", value: "/tables" },
+  { title: "Products", value: "/products" },
+  { title: "Partner With Us", value: "/join-us" },
+  { title: "Docs", value: "/docs" },
 ];
 
 export default function Navbar() {
-  const profile = useAuthStore((state) => state.profile);
-
   const pathname = usePathname();
+
   return (
     <div className="lg:flex w-full overflow-hidden lg:rounded-t-lg hidden">
       <div className="flex flex-1 my-auto">
