@@ -1,11 +1,11 @@
 export type AuthFormState = {
-  status?: string;
+  status?: string,
   errors?: {
     email?: string[];
     password?: string[];
     name?: string[];
+    verify_password?: string[];
     // role?: string[];
-    // avatar_url?: string[];
     _form?: string[];
   };
 };

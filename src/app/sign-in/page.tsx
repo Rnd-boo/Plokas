@@ -1,10 +1,10 @@
-import { Login } from "./_components/login";
+import { SignIn } from "./_components/sign-in";
 
 export default function LoginPage() {
   return (
     <div className="flex min-h-svh w-full items-center justify-center p-6 md:p-10">
       <div className="w-full max-w-sm">
-        <Login />
+        <SignIn />
       </div>
     </div>
   );

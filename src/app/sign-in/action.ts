@@ -1,9 +1,9 @@
 "use server";
 
-import { INITIAL_STATE_LOGIN_FORM } from "@/constant/auth.constant";
+import { INITIAL_STATE_LOGIN_FORM, INITIAL_STATE_REGISTER_FORM } from "@/constant/auth.constant";
 import { createClient } from "@/lib/supabase/server";
 import { AuthFormState } from "@/types/auth";
-import { loginSchemaForm } from "@/validation/auth.validation";
+import { loginSchemaForm, registerSchemaForm } from "@/validation/auth.validation";
 import { revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
@@ -63,4 +63,53 @@ export async function login(
 
   revalidatePath("/", "layout");
   redirect("/");
+}
+
+export async function register(prevState: AuthFormState,
+  formData: FormData) {
+ 
+  const validatedFields = registerSchemaForm.safeParse({
+    email: formData.get("email"),
+    password: formData.get("password"),
+    name: formData.get("name"),
+    verify_password: formData.get("verify_password"),
+  });
+
+    if (!validatedFields.success) {
+    return {
+      status: "error",
+      errors: { ...validatedFields.error.flatten().fieldErrors, _form: [] },
+    };
+  }
+
+  const supabase = await createClient();
+
+    const {
+    error,
+    // data: { user },
+  } = await supabase.auth.signUp({
+     email: validatedFields.data.email,
+     password: validatedFields.data.password,
+     options: {
+       data: {
+         name: validatedFields.data.name,
+       },
+      emailRedirectTo: `http://localhost:3000/sign-in`,}
+  });
+
+   if (error) {
+    return {
+      status: "error",
+      errors: {
+        ...prevState.errors,
+        _form: [error.message],
+      },
+    };
+  }
+    return {
+    status: "success",
+    errors: {
+      _form: [],
+    },
+  };
 }
