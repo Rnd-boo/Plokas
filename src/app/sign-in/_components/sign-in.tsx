@@ -68,7 +68,7 @@ export function SignIn() {
     const onSubmitRegister = registerForm.handleSubmit(async (data) => {
     const formData = new FormData();
     Object.entries(data).forEach(([key, value]) => {
-      formData.append(key, value);
+      formData.append(key, String(value));
     });
     startTransition(() => {
       registerAction(formData);
@@ -78,10 +78,17 @@ export function SignIn() {
   useEffect(() => {
     if (registerState?.status === "error") {
       toast.error("Register Failed", {
-        description: registerState.errors?._form?.[0],
+        description:
+          registerState.errors?._form?.join(" ") ||
+          "Please review your details and try again.",
       });
     }
+    if (registerState?.status === "success") {
+      toast.success("Register Success");
+      registerForm.reset()
+    }
   }, [registerState]);
+
 
   return (
     <div className="flex flex-col gap-6">
@@ -176,7 +183,13 @@ export function SignIn() {
                   placeholder="****"
                   type="password"
                 />
-                <Button type="submit" disabled={isPendingRegister}>
+                {registerState.status === "error" && (
+                  <p className="text-sm text-destructive" role="alert">
+                    {registerState.errors?._form?.join(" ") ||
+                      "Please review your details and try again."}
+                  </p>
+                )}
+                <Button type="submit" disabled={isPendingRegister} onClick={() => {if(registerState.status === "success"){setTabs("sign-in")}}}>
                   {isPendingRegister ? (
                     <Loader2 className="animate-spin" />
                   ) : (

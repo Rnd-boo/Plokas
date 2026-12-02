@@ -86,7 +86,6 @@ export async function register(prevState: AuthFormState,
 
     const {
     error,
-    // data: { user },
   } = await supabase.auth.signUp({
      email: validatedFields.data.email,
      password: validatedFields.data.password,
