@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { ChevronDown, MapPin, Search, Star, Menu, X } from "lucide-react";
 import Link from "next/link";
@@ -16,6 +16,7 @@ import {
 import { NAVBAR_CONSTANT } from "@/components/common/navbar";
 import SignInButton from "@/components/common/sign-in-button";
 import { Separator } from "@/components/ui/separator";
+import { cn } from "@/lib/utils";
 
 const CATEGORIES = ["Semua", "Cafe", "Restoran", "Fine Dining", "Fast Food"];
 
@@ -25,7 +26,6 @@ const MOCK_RESTAURANTS = [
     name: "The Garden Bistro",
     distance: "2.3 km",
     address: "Jl. Melati No.12",
-    rating: 4.7,
     reviews: "1.2k",
     cuisine: "Italian & Western",
     availableTables: 5,
@@ -36,7 +36,6 @@ const MOCK_RESTAURANTS = [
     name: "Urban Coffee House",
     distance: "3.1 km",
     address: "Jl. Sudirman No.45",
-    rating: 4.6,
     reviews: "856",
     cuisine: "Coffee & Dessert",
     availableTables: 3,
@@ -47,7 +46,6 @@ const MOCK_RESTAURANTS = [
     name: "Skyline Resto",
     distance: "4.5 km",
     address: "Jl. Thamrin No.88",
-    rating: 4.8,
     reviews: "2.1k",
     cuisine: "Fine Dining",
     availableTables: 2,
@@ -67,7 +65,7 @@ export default function TablesPage() {
         <div className="flex items-center justify-between">
           <button className="flex items-center gap-2 text-foreground">
             <MapPin className="size-5" />
-            <span className="font-medium">Jakarta</span>
+            <span className="font-medium">Medan</span>
             <ChevronDown className="size-4" />
           </button>
 
@@ -125,7 +123,7 @@ export default function TablesPage() {
             <Button
               key={category}
               variant={selectedCategory === category ? "default" : "outline"}
-              className="whitespace-nowrap rounded-full"
+              className={cn("whitespace-nowrap rounded-full", selectedCategory === category ? "" : "hover:bg-primary/10")}
               onClick={() => setSelectedCategory(category)}
             >
               {category}
@@ -141,12 +139,13 @@ export default function TablesPage() {
           <button className="text-sm text-primary">Lihat Semua →</button>
         </div>
 
-        <div className="space-y-4">
+        <div className="">
           {MOCK_RESTAURANTS.map((restaurant) => (
             <Link href={`/tables/${restaurant.id}`} key={restaurant.id}>
-              <Card className="overflow-hidden">
+              <Card className="p-0 mb-4 hover:shadow-md transition-shadow duration-200">
                 {/* Image Placeholder */}
-                <div className="aspect-video bg-muted flex items-center justify-center text-6xl">
+                <CardContent className="px-0">
+                <div className="aspect-video bg-muted flex items-center justify-center ">
                   {restaurant.image}
                 </div>
 
@@ -157,26 +156,15 @@ export default function TablesPage() {
                       <h3 className="font-semibold text-base mb-1">
                         {restaurant.name}
                       </h3>
+                       <span className="text-muted-foreground">
+                      {restaurant.cuisine}
+                    </span>
                       <p className="text-sm text-muted-foreground">
                         <MapPin className="inline size-3 mr-1" />
                         {restaurant.distance} • {restaurant.address}
                       </p>
                     </div>
                   </div>
-
-                  <div className="flex items-center gap-3 text-sm mb-3">
-                    <span className="flex items-center gap-1">
-                      <Star className="size-4 fill-yellow-500 text-yellow-500" />
-                      {restaurant.rating}
-                      <span className="text-muted-foreground">
-                        ({restaurant.reviews})
-                      </span>
-                    </span>
-                    <span className="text-muted-foreground">
-                      {restaurant.cuisine}
-                    </span>
-                  </div>
-
                   <div className="flex items-center gap-2">
                     <span className="flex items-center gap-1.5 text-sm">
                       <span className="size-2 rounded-full bg-green-500" />
@@ -186,6 +174,7 @@ export default function TablesPage() {
                     </span>
                   </div>
                 </div>
+                </CardContent>
               </Card>
             </Link>
           ))}

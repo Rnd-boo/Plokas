@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { ArrowLeft, Calendar, Clock, MapPin, Star, Users } from "lucide-react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
@@ -12,6 +12,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { Separator } from "@/components/ui/separator";
 
 const MOCK_RESTAURANT = {
   id: "1",
@@ -103,14 +104,12 @@ export default function RestaurantTablesPage() {
       {/* Header */}
       <header className="sticky top-0 z-50 bg-background border-b border-border px-4 py-3">
         <div className="flex items-center gap-3">
-          <Button
-            size="icon"
-            variant="ghost"
+          <button
             onClick={() => router.back()}
-            className="-ml-2"
+            // className="-ml-2"
           >
             <ArrowLeft className="size-5" />
-          </Button>
+          </button>
           <div className="flex-1">
             <h1 className="font-semibold">{MOCK_RESTAURANT.name}</h1>
             <p className="text-xs text-muted-foreground">
@@ -121,66 +120,36 @@ export default function RestaurantTablesPage() {
       </header>
 
       {/* Restaurant Info */}
-      <div className="px-4 py-4 border-b border-border">
-        <div className="flex items-center justify-center text-6xl mb-3">
+      <div className="px-4 border-b border-border bg-muted aspect-video flex flex-col justify-end">
+        {/* <div className="flex items-center justify-center text-6xl mb-3">
           {MOCK_RESTAURANT.image}
-        </div>
-        <div className="text-center mb-4">
-          <p className="text-sm text-muted-foreground flex items-center justify-center gap-1">
+        </div> */}
+        <div className="pb-2">
+          <p className="text-sm text-muted-foreground flex items-center gap-1">
             <MapPin className="size-3" />
             {MOCK_RESTAURANT.address}
           </p>
-          <div className="flex items-center justify-center gap-2 text-sm mt-1">
-            <span className="flex items-center gap-1">
-              <Star className="size-4 fill-yellow-500 text-yellow-500" />
-              {MOCK_RESTAURANT.rating}
-            </span>
-            <span className="text-muted-foreground">
-              ({MOCK_RESTAURANT.reviews} ulasan)
-            </span>
-          </div>
-        </div>
-
-        {/* Date/Time Selection */}
-        <div className="grid grid-cols-3 gap-2">
-          <div className="flex items-center gap-2 px-3 py-2 bg-muted/50 rounded-lg">
-            <Calendar className="size-4 text-muted-foreground" />
-            <input
-              type="date"
-              className="bg-transparent text-sm flex-1 border-0 outline-none"
-              defaultValue={today}
-            />
-          </div>
-          <div className="flex items-center gap-2 px-3 py-2 bg-muted/50 rounded-lg">
-            <Clock className="size-4 text-muted-foreground" />
-            <input
-              type="time"
-              className="bg-transparent text-sm flex-1 border-0 outline-none"
-              defaultValue="19:00"
-            />
-          </div>
-          <div className="flex items-center gap-2 px-3 py-2 bg-muted/50 rounded-lg">
-            <Users className="size-4 text-muted-foreground" />
-            <input
-              type="number"
-              min="1"
-              className="bg-transparent text-sm flex-1 border-0 outline-none w-full"
-              defaultValue="2"
-            />
-          </div>
         </div>
       </div>
-
+      <div className="px-4 py-3 flex items-center justify-between border-b border-border">
+          <div className="flex flex-col items-center w-1/2">
+            <p className="text-sm text-muted-foreground">Recent Queue</p>
+            <p>401</p>
+          </div>
+          <Separator orientation="vertical" className="mx-2" />
+        <Button className="w-1/2 ">Queue</Button>
+      </div>
       {/* Available Tables */}
       <div className="px-4 py-4">
-        <h2 className="text-lg font-semibold mb-4">Meja Tersedia</h2>
+        <h2 className="text-lg font-semibold mb-4">Available Tables</h2>
 
         <div className="space-y-3">
           {MOCK_TABLES.map((table) => {
             const isAvailable = table.status === "available";
 
             return (
-              <Card key={table.id} className="p-4">
+              <Card key={table.id}>
+                <CardContent>
                 <div className="flex items-center justify-between">
                   <div className="flex-1">
                     <div className="flex items-center gap-2 mb-1">
@@ -192,7 +161,7 @@ export default function RestaurantTablesPage() {
                     <div className="flex items-center gap-3 text-sm">
                       <span className="text-muted-foreground">
                         <Users className="inline size-3 mr-1" />
-                        {table.capacity} kursi
+                        {table.capacity} seats
                       </span>
                       <span
                         className={`flex items-center gap-1.5 ${
@@ -213,10 +182,10 @@ export default function RestaurantTablesPage() {
                           }`}
                         />
                         {isAvailable
-                          ? "Tersedia"
+                          ? "Available"
                           : table.status === "reserved"
-                            ? `Dipesan s/d ${table.reservedUntil}`
-                            : "Terisi"}
+                            ? `Reserved until ${table.reservedUntil}`
+                            : "Filled"}
                       </span>
                     </div>
                   </div>
@@ -226,9 +195,10 @@ export default function RestaurantTablesPage() {
                     onClick={() => handleTableSelect(table.id)}
                     size="sm"
                   >
-                    {isAvailable ? "Pilih" : "Penuh"}
+                    Select
                   </Button>
                 </div>
+                </CardContent>
               </Card>
             );
           })}
@@ -239,12 +209,12 @@ export default function RestaurantTablesPage() {
       <Dialog open={showTimeDialog} onOpenChange={setShowTimeDialog}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Pilih Waktu Reservasi</DialogTitle>
+            <DialogTitle>Select Reservation Time</DialogTitle>
           </DialogHeader>
 
           <div className="py-4">
             <p className="text-sm text-muted-foreground mb-4">
-              Meja: {MOCK_TABLES.find((t) => t.id === selectedTable)?.name}
+              Table: {MOCK_TABLES.find((t) => t.id === selectedTable)?.name}
             </p>
 
             <div className="grid grid-cols-3 gap-2 mb-6">
@@ -269,14 +239,14 @@ export default function RestaurantTablesPage() {
                   setSelectedTime(null);
                 }}
               >
-                Batal
+                Cancel
               </Button>
               <Button
                 className="flex-1"
                 disabled={!selectedTime}
                 onClick={handleConfirmReservation}
               >
-                Konfirmasi
+                Confirm
               </Button>
             </div>
           </div>

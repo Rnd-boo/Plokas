@@ -1,6 +1,6 @@
 "use server";
 
-import { INITIAL_STATE_LOGIN_FORM, INITIAL_STATE_REGISTER_FORM } from "@/constant/auth.constant";
+import { INITIAL_STATE_LOGIN_FORM,  } from "@/constant/auth.constant";
 import { createClient } from "@/lib/supabase/server";
 import { AuthFormState } from "@/types/auth";
 import { loginSchemaForm, registerSchemaForm } from "@/validation/auth.validation";
